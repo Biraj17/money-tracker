@@ -59,7 +59,7 @@ src/components/              forms used by the pages
 ## Build progress
 
 - [x] 1. Create the project (React + Vite)
-- [x] 2. Connect to Supabase (code ready; project needs creating)
+- [x] 2. Connect to Supabase (code ready; database setup not run yet)
 - [x] 3. Create the tables + Row Level Security
 - [x] 4. Sign up / log in
 - [x] 5. Add contact + contact list
