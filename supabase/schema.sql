@@ -28,6 +28,14 @@ create table if not exists public.transactions (
   created_at  timestamptz not null default now()
 );
 
+-- Due dates ("pay back by") only make sense when money goes OUT as a loan
+-- (lent / borrowed), and cannot be before the day of the loan.
+alter table public.transactions drop constraint if exists due_date_valid;
+alter table public.transactions add constraint due_date_valid check (
+  due_date is null
+  or (type in ('lent', 'borrowed') and due_date >= date)
+);
+
 -- Makes "all transactions of this person" fast.
 create index if not exists transactions_contact_id_idx on public.transactions (contact_id);
 create index if not exists contacts_user_id_idx on public.contacts (user_id);

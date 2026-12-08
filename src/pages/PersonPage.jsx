@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
-import { TYPES, toPaisa, formatRs, balanceText } from '../money'
+import { TYPES, toPaisa, formatRs, balanceText, isLate, niceDate, today } from '../money'
 import TransactionForm from '../components/TransactionForm'
 
 export default function PersonPage() {
@@ -76,6 +76,11 @@ export default function PersonPage() {
               <span className="row-main">
                 <strong>{TYPES[tx.type].label}</strong>
                 <small className="muted">{tx.date}{tx.note ? ` · ${tx.note}` : ''}</small>
+                {tx.due_date && (
+                  isLate(tx, person.paisa)
+                    ? <small className="tag late">Late · was due {niceDate(tx.due_date)}</small>
+                    : <small className="tag">{tx.due_date < today() ? 'Was due' : 'Due'} {niceDate(tx.due_date)}</small>
+                )}
               </span>
               <span className="row-side">
                 <span className={TYPES[tx.type].sign > 0 ? 'plus-text' : 'minus-text'}>

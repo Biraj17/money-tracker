@@ -2,13 +2,14 @@
 // If "existing" is given, the form starts filled in and saves changes to that row.
 import { useState } from 'react'
 import { supabase } from '../supabaseClient'
-import { TYPES, amountError, today } from '../money'
+import { TYPES, amountError, today, canHaveDueDate } from '../money'
 
 export default function TransactionForm({ contactId, existing, onSaved, onCancel }) {
   const [type, setType] = useState(existing?.type ?? 'lent')
   const [amount, setAmount] = useState(existing ? String(existing.amount) : '')
   const [date, setDate] = useState(existing?.date ?? today())
   const [note, setNote] = useState(existing?.note ?? '')
+  const [dueDate, setDueDate] = useState(existing?.due_date ?? '') // '' = no due date
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
 
@@ -17,18 +18,21 @@ export default function TransactionForm({ contactId, existing, onSaved, onCancel
     const problem = amountError(amount)
     if (problem) return setError(problem)
     if (!date) return setError('Please pick a date.')
+    // Only keep the due date for loans (if you switched to "They paid me back", drop it).
+    const due = canHaveDueDate(type) && dueDate ? dueDate : null
+    if (due && due < date) return setError('"Pay back by" cannot be before the date of the loan.')
 
     setBusy(true)
     setError(null)
     // amount is sent as text, so the database stores it exactly (no decimal rounding errors).
-    const row = { type, amount: amount.trim(), date, note: note.trim() || null }
+    const row = { type, amount: amount.trim(), date, due_date: due, note: note.trim() || null }
     const { error } = existing
       ? await supabase.from('transactions').update(row).eq('id', existing.id)
       : await supabase.from('transactions').insert({ ...row, contact_id: contactId })
     setBusy(false)
     if (error) return setError(error.message)
 
-    if (!existing) { setAmount(''); setNote(''); setDate(today()) }
+    if (!existing) { setAmount(''); setNote(''); setDate(today()); setDueDate('') }
     onSaved()
   }
 
@@ -60,6 +64,12 @@ export default function TransactionForm({ contactId, existing, onSaved, onCancel
         Date
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
+      {canHaveDueDate(type) && (
+        <label>
+          Pay back by (optional)
+          <input type="date" value={dueDate} min={date} onChange={(e) => setDueDate(e.target.value)} />
+        </label>
+      )}
       <label>
         Note (optional)
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. for bus fare" />

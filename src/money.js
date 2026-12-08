@@ -45,6 +45,27 @@ export function balanceText(name, paisa) {
   return `All settled with ${name}`
 }
 
+// Only loans can have a "pay back by" date.
+export function canHaveDueDate(type) {
+  return type === 'lent' || type === 'borrowed'
+}
+
+// Is this loan late? Late = the due date has passed AND the money is still owed
+// in that direction (they still owe me for "lent", I still owe them for "borrowed").
+// Dates are "YYYY-MM-DD" text, so comparing them as text works.
+export function isLate(tx, balancePaisa) {
+  if (!tx.due_date || tx.due_date >= today()) return false
+  if (tx.type === 'lent') return balancePaisa > 0
+  if (tx.type === 'borrowed') return balancePaisa < 0
+  return false
+}
+
+// "2026-12-20" -> "20 Dec 2026" (easier to read than the raw date).
+export function niceDate(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
 // Today's date as "YYYY-MM-DD" in the user's own time zone (for date inputs).
 export function today() {
   const d = new Date()

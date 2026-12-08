@@ -85,13 +85,16 @@ Done:
   Live at **https://money-tracker-azure-nine.vercel.app**. GitHub app access is limited to
   this one repo. Both `VITE_SUPABASE_*` variables set for Production and Preview.
   Every push to `main` redeploys automatically.
-- Step F: Supabase Site URL set to the live address.
+- Step F: Supabase Site URL set to the live address. I signed up on the live site and it works.
 
 NOT done yet:
-- Sign up / log in on the LIVE site: for me to try (Claude does not type passwords on live sites).
 - Phone test: open the live address on my phone.
 - Turn "Confirm email" back ON before real users join.
-- Next: step G, pick a feature from the "later" list.
+- Step G (in progress): **due dates**. Part 1 done, tested and pushed (live):
+  "Pay back by" date on lent/borrowed (form + DB check `due_date_valid`, already run on the
+  real Supabase), history shows "Due …", "Was due …" or red "Late · was due …".
+  Late = due date passed AND balance still owed that way (`isLate` in `src/money.js`).
+  Part 2 next: a "Late" list on the Dashboard.
 
 ## Next steps (do ONE at a time, explain simply, wait for me after each)
 

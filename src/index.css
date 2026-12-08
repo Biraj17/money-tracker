@@ -98,3 +98,10 @@ button.secondary { background: #eaeef2; color: #1f2328; }
 .card.error { color: var(--red); }
 .center { text-align: center; }
 code { background: #eaeef2; padding: 1px 4px; border-radius: 4px; }
+
+/* Small label under a loan: "Due 20 Dec 2026", or red "Late" once it has passed. */
+.tag {
+  align-self: flex-start; font-size: 0.8rem; padding: 2px 8px; border-radius: 999px;
+  background: #eaeef2; color: var(--muted);
+}
+.tag.late { background: #ffebe9; color: var(--red); font-weight: 600; }
