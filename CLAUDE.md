@@ -149,6 +149,7 @@ src/components/AddContactForm.jsx
 src/components/TransactionForm.jsx   used for both adding and editing
 src/index.css                all styles, phone-first
 vercel.json                  sends every page address to index.html (needed for react-router on Vercel)
+docs/                        README images (architecture diagram, app screenshots)
 ```
 
 Conventions (keep these):
