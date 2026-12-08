@@ -1,23 +1,100 @@
-/* index.css — styles for the whole app. Kept small and simple. */
+/* index.css — styles for the whole app. Designed for phones first. */
 
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --green: #1a7f37;
+  --red: #cf222e;
+  --blue: #0969da;
+  --border: #d0d7de;
+  --muted: #57606a;
 }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
   background: #f6f7f9;
   color: #1f2328;
 }
 
-/* A centred column that also fits small phone screens. */
-.page {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 24px 16px;
+/* A centred column that fits small phone screens. */
+.page { max-width: 520px; margin: 0 auto; padding: 16px 16px 48px; }
+
+h1 { margin: 8px 0; font-size: 1.6rem; }
+h2 { margin: 24px 0 8px; font-size: 1.15rem; }
+a { color: var(--blue); }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 1;
+}
+.brand { font-weight: 700; color: inherit; text-decoration: none; }
+
+.card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin: 12px 0; display: flex; flex-direction: column; gap: 12px;
+}
+.card h2 { margin: 0; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+
+/* 16px text in inputs stops phones from zooming in. Big boxes are easy to tap. */
+input {
+  font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--border);
+  border-radius: 8px; color: #1f2328; width: 100%;
 }
 
-.hint {
-  color: #57606a;
+button {
+  font: inherit; padding: 12px 16px; border-radius: 8px; border: none;
+  background: var(--blue); color: #fff; cursor: pointer; min-height: 44px;
 }
+button:disabled { opacity: 0.6; }
+button.secondary { background: #eaeef2; color: #1f2328; }
+.buttons { display: flex; gap: 8px; }
+.buttons button { flex: 1; }
+
+.link-button { background: none; color: var(--blue); padding: 4px 6px; min-height: auto; }
+.danger { color: var(--red); }
+
+.type-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type-picker button { background: #eaeef2; color: #1f2328; font-size: 0.95rem; }
+.type-picker button.chosen { background: var(--blue); color: #fff; }
+
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.total {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.total span { font-size: 0.85rem; color: var(--muted); }
+.total strong { font-size: 1.25rem; }
+.total.plus strong { color: var(--green); }
+.total.minus strong { color: var(--red); }
+.total.net { grid-column: 1 / -1; }
+
+.balance { font-size: 1.2rem; font-weight: 600; text-align: center; }
+.balance.plus { color: var(--green); background: #dafbe1; }
+.balance.minus { color: var(--red); background: #ffebe9; }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; margin-bottom: 8px; color: inherit; text-decoration: none;
+}
+.row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.actions { display: flex; gap: 4px; font-size: 0.85rem; }
+
+.search { margin-bottom: 8px; }
+.back { display: inline-block; margin: 4px 0; text-decoration: none; }
+
+.muted { color: var(--muted); }
+.plus-text { color: var(--green); font-weight: 600; }
+.minus-text { color: var(--red); font-weight: 600; }
+.error { color: var(--red); margin: 0; }
+.info { color: var(--green); margin: 0; }
+.card.error { color: var(--red); }
+.center { text-align: center; }
+code { background: #eaeef2; padding: 1px 4px; border-radius: 4px; }
