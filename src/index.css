@@ -1,0 +1,23 @@
+/* index.css — styles for the whole app. Kept small and simple. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f6f7f9;
+  color: #1f2328;
+}
+
+/* A centred column that also fits small phone screens. */
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.hint {
+  color: #57606a;
+}
