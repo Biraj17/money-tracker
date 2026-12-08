@@ -105,3 +105,9 @@ code { background: #eaeef2; padding: 1px 4px; border-radius: 4px; }
   background: #eaeef2; color: var(--muted);
 }
 .tag.late { background: #ffebe9; color: var(--red); font-weight: 600; }
+
+/* Dashboard "Late" box: a light red card so overdue people stand out. */
+.late-box { background: #fff5f5; border-color: #ffc1bc; }
+.late-box h2 { color: var(--red); }
+.late-box .row { margin-bottom: 0; }
+.late-box .list { display: flex; flex-direction: column; gap: 8px; }

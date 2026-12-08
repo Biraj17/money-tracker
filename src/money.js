@@ -60,6 +60,14 @@ export function isLate(tx, balancePaisa) {
   return false
 }
 
+// How many whole days after "YYYY-MM-DD" today is (e.g. due 5 Dec, today 8 Dec -> 3).
+export function daysSince(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number)
+  const [ty, tm, td] = today().split('-').map(Number)
+  // Date.UTC avoids daylight-saving surprises when counting days.
+  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(y, m - 1, d)) / 86_400_000)
+}
+
 // "2026-12-20" -> "20 Dec 2026" (easier to read than the raw date).
 export function niceDate(isoDate) {
   const [y, m, d] = isoDate.split('-').map(Number)

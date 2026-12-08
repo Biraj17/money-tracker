@@ -94,7 +94,8 @@ NOT done yet:
   "Pay back by" date on lent/borrowed (form + DB check `due_date_valid`, already run on the
   real Supabase), history shows "Due …", "Was due …" or red "Late · was due …".
   Late = due date passed AND balance still owed that way (`isLate` in `src/money.js`).
-  Part 2 next: a "Late" list on the Dashboard.
+  Part 2 done, tested and pushed (live): red "Late (n)" box on the Dashboard,
+  oldest first, "Was due … · N days late" (`daysSince` in `src/money.js`); hidden when no one is late.
 
 ## Next steps (do ONE at a time, explain simply, wait for me after each)
 
