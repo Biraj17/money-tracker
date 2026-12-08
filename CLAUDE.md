@@ -69,12 +69,29 @@ Done:
 - `vercel.json` added so refreshing a page like `/person/<id>` works on Vercel.
 - Supabase account created (logged in with GitHub), organization **biraj** (Free plan),
   project **money-tracker** created by me in the dashboard.
+- Local copy cloned to `~/money-tracker` on this Mac.
+- Step A: `supabase/schema.sql` run on the real project ("Success. No rows returned").
+- Step B: `.env` created with the Project URL and the **publishable** key (not the secret key).
+- Step C: "Confirm email" turned **OFF** for testing (Authentication → Sign In / Providers).
+  Turn it back on before real users join.
+- Step D: tested locally against the real Supabase project, all passed: sign up → logged in,
+  Ram "All settled", lent 1000 + borrowed 200 → "Ram owes you Rs. 800", edit 200→300 → 700,
+  delete → 1000, amount 0 rejected, Dashboard 800 / 0 / 800, second account sees no people
+  and gets "This person was not found" on Ram's URL (RLS works).
+  Test accounts tester.a@example.com and tester.b@example.com exist in Supabase → Authentication
+  → Users; delete them whenever you like.
+
+- Step E: deployed to Vercel (Hobby/free, team "j", project **money-tracker**).
+  Live at **https://money-tracker-azure-nine.vercel.app**. GitHub app access is limited to
+  this one repo. Both `VITE_SUPABASE_*` variables set for Production and Preview.
+  Every push to `main` redeploys automatically.
+- Step F: Supabase Site URL set to the live address.
 
 NOT done yet:
-- `supabase/schema.sql` has **not** been run on the real Supabase project yet.
-- No `.env` file yet (needs the Project URL + anon/publishable key).
-- The app has **never run against the real Supabase project**, so treat the first real run as a test.
-- Not deployed to Vercel yet.
+- Sign up / log in on the LIVE site: for me to try (Claude does not type passwords on live sites).
+- Phone test: open the live address on my phone.
+- Turn "Confirm email" back ON before real users join.
+- Next: step G, pick a feature from the "later" list.
 
 ## Next steps (do ONE at a time, explain simply, wait for me after each)
 
